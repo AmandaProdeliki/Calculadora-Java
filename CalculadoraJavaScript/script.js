@@ -92,6 +92,31 @@ function limpar()
 
 }
 
+// Eventos do teclado do computador
+document.addEventListener("keydown", function(event) {
+
+    // Verifica se foi digitado um número ou ponto
+    if ((event.key >= "0" && event.key <= "9") || event.key === ".") {
+        digitar(event.key);
+    }
+
+    // Verifica se foi digitado um operador
+    else if (["+", "-", "*", "/"].includes(event.key)) {
+        escolherOperador(event.key);
+    }
+
+    // Verifica se foi pressionado Enter ou =
+    else if (event.key === "Enter" || event.key === "=") {
+        calcular();
+    }
+
+    // Verifica se foi pressionado Backspace ou Escape
+    else if (event.key === "Escape" || event.key === "Backspace") {
+        limpar();
+    }
+
+});
+
 // Eventos dos botões
 for (let botao of botoesNumero) {
     botao.addEventListener('click', function() {
